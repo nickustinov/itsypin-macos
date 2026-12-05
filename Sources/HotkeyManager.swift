@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 class HotkeyManager {
     static let shared = HotkeyManager()
 
-    private var hotkeys: [UInt32: (id: EventHotKeyID, ref: EventHotKeyRef?, site: PinnedSite)] = [:]
+    private var hotkeys: [UInt32: (id: EventHotKeyID, ref: EventHotKeyRef?, siteID: UUID)] = [:]
     private var nextId: UInt32 = 1
 
     // Triple-tap tracking
@@ -51,7 +51,7 @@ class HotkeyManager {
         guard let hotkey = hotkeys[id] else { return }
         DispatchQueue.main.async {
             if let delegate = NSApp.delegate as? AppDelegate {
-                delegate.openSiteFromHotkey(hotkey.site)
+                delegate.openSiteFromHotkey(id: hotkey.siteID)
             }
         }
     }
@@ -77,7 +77,7 @@ class HotkeyManager {
         )
 
         if status == noErr {
-            hotkeys[id] = (hotkeyID, hotkeyRef, site)
+            hotkeys[id] = (hotkeyID, hotkeyRef, site.id)
         }
     }
 
@@ -155,7 +155,7 @@ class HotkeyManager {
             }) {
                 DispatchQueue.main.async {
                     if let delegate = NSApp.delegate as? AppDelegate {
-                        delegate.toggleSiteFromHotkey(site)
+                        delegate.toggleSiteFromHotkey(id: site.id)
                     }
                 }
             }

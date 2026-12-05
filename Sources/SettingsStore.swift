@@ -22,6 +22,10 @@ class SettingsStore: ObservableObject {
     @Published var pinnedSites: [PinnedSite] = [] {
         didSet {
             saveSites()
+            // The click site was removed or became a bubble: clicks show the menu again
+            if let id = menuBarClickSiteID, site(id: id)?.displayMode != .menuBar {
+                menuBarClickSiteID = nil
+            }
             if !suppressChangeNotification {
                 NotificationCenter.default.post(name: .pinnedSitesChanged, object: nil)
             }
@@ -65,17 +69,26 @@ class SettingsStore: ObservableObject {
         }
     }
 
+    /// The menu bar site a left-click on the menu bar icon opens; nil shows the menu (`StatusItemClick`).
+    @Published var menuBarClickSiteID: UUID? {
+        didSet {
+            UserDefaults.standard.set(menuBarClickSiteID?.uuidString, forKey: menuBarClickSiteKey)
+        }
+    }
+
     private let sitesKey = "pinnedSites"
     private let bubbleEdgeKey = "preferredBubbleEdge"
     private let bubblePreviewsKey = "showBubblePreviews"
     private let bubbleBackgroundKey = "showBubbleBackground"
     private let bubbleSizeKey = "bubbleSize"
     private let bubbleUnloadKey = "bubbleUnloadMinutes"
+    private let menuBarClickSiteKey = "menuBarClickSiteID"
 
     private init() {
         loadSites()
         loadBubbleEdge()
         loadBubblePreviews()
+        menuBarClickSiteID = UserDefaults.standard.string(forKey: menuBarClickSiteKey).flatMap(UUID.init(uuidString:))
         if UserDefaults.standard.object(forKey: bubbleBackgroundKey) != nil {
             showBubbleBackground = UserDefaults.standard.bool(forKey: bubbleBackgroundKey)
         }
@@ -137,10 +150,33 @@ class SettingsStore: ObservableObject {
         }
     }
 
+    /// The site as it's saved now. Menus, hotkeys and windows hold copies that go stale when
+    /// geometry or zoom is saved without a change notification, so open sites through this.
+    func site(id: UUID) -> PinnedSite? {
+        pinnedSites.first { $0.id == id }
+    }
+
     func updateBubblePosition(id: UUID, position: CGFloat) {
         if let index = pinnedSites.firstIndex(where: { $0.id == id }) {
             withoutChangeNotification {
                 pinnedSites[index].bubblePosition = position
+            }
+        }
+    }
+
+    func updateBubblePlacement(id: UUID, position: CGFloat, screen: String?) {
+        if let index = pinnedSites.firstIndex(where: { $0.id == id }) {
+            withoutChangeNotification {
+                pinnedSites[index].bubblePosition = position
+                pinnedSites[index].bubbleScreen = screen
+            }
+        }
+    }
+
+    func updateSitePageZoom(id: UUID, zoom: Double) {
+        if let index = pinnedSites.firstIndex(where: { $0.id == id }) {
+            withoutChangeNotification {
+                pinnedSites[index].pageZoom = PageZoom.stored(zoom)
             }
         }
     }

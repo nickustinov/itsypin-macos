@@ -32,7 +32,8 @@ class BubbleWindow: NSPanel {
 
     private var mouseDownLocation: NSPoint = .zero
     private var isDragging = false
-    private var dragStartPosition: CGFloat = 0
+    /// Where in the window the cursor grabbed it, so a drag keeps the bubble under the cursor
+    private var dragGrabOffset: CGPoint = .zero
     private var expandedWidth: CGFloat?
     private var expandedHeight: CGFloat?
 
@@ -187,6 +188,11 @@ class BubbleWindow: NSPanel {
         )
     }
 
+    /// The screen the bubble lives on: the one it was dragged to, or the primary display.
+    var homeScreen: NSScreen? {
+        BubblePlacement.screen(savedID: site.bubbleScreen, in: NSScreen.screens, id: \.displayUUID)
+    }
+
     private func setupResizeHandles() {
         guard resizeHandles.isEmpty else { return }
 
@@ -230,7 +236,7 @@ class BubbleWindow: NSPanel {
     }
 
     private func handleResizeFromCorner(deltaX: CGFloat, deltaY: CGFloat, corner: ResizeCorner) {
-        guard isExpanded, let screen = NSScreen.main else { return }
+        guard isExpanded, let screen = homeScreen else { return }
 
         let minSize = NSSize(width: 320, height: 400)
         let maxSize = NSSize(width: screen.visibleFrame.width * 0.8, height: screen.visibleFrame.height * 0.9)
@@ -311,8 +317,7 @@ class BubbleWindow: NSPanel {
             if event.type == .mouseMoved {
                 self.checkMousePosition()
             } else if event.type == .leftMouseDown && event.modifierFlags.contains(.option) {
-                self.mouseDownLocation = NSEvent.mouseLocation
-                self.dragStartPosition = self.currentPosition
+                self.beginDrag(at: NSEvent.mouseLocation)
                 self.isDragging = false
             } else if event.type == .leftMouseDragged && event.modifierFlags.contains(.option) {
                 let currentLocation = NSEvent.mouseLocation
@@ -396,8 +401,7 @@ class BubbleWindow: NSPanel {
         hoverTimer?.invalidate()
         hoverTimer = nil
 
-        mouseDownLocation = NSEvent.mouseLocation
-        dragStartPosition = currentPosition
+        beginDrag(at: NSEvent.mouseLocation)
 
         // Check if Option key is held for dragging expanded window
         let optionHeld = event.modifierFlags.contains(.option)
@@ -437,43 +441,31 @@ class BubbleWindow: NSPanel {
         }
     }
 
+    private func beginDrag(at location: NSPoint) {
+        mouseDownLocation = location
+        dragGrabOffset = CGPoint(x: location.x - frame.minX, y: location.y - frame.minY)
+    }
+
     private func handleDrag() {
-        guard let screen = NSScreen.main else { return }
+        let cursor = NSEvent.mouseLocation
 
-        let currentLocation = NSEvent.mouseLocation
-        let edge = SettingsStore.shared.preferredBubbleEdge
-        var newPosition: CGFloat
-
-        let windowHeight = isExpanded ? currentExpandedSize.height : BubbleWindow.collapsedSize.height
-        let windowWidth = isExpanded ? currentExpandedSize.width : BubbleWindow.collapsedSize.width
-
-        switch edge {
-        case .right:
-            let delta = currentLocation.y - mouseDownLocation.y
-            let availableHeight = screen.visibleFrame.height - windowHeight
-            if availableHeight > 0 {
-                newPosition = dragStartPosition + (delta / availableHeight)
-            } else {
-                newPosition = 0.5
-            }
-        case .bottom:
-            let delta = currentLocation.x - mouseDownLocation.x
-            let availableWidth = screen.visibleFrame.width - windowWidth
-            if availableWidth > 0 {
-                newPosition = dragStartPosition + (delta / availableWidth)
-            } else {
-                newPosition = 0.5
-            }
+        // Dragging onto another screen moves the bubble to that screen's edge
+        if let target = BubblePlacement.screen(containing: cursor, in: NSScreen.screens, frame: \.frame),
+           target != homeScreen {
+            site.bubbleScreen = target.displayUUID
         }
+        guard let screen = homeScreen else { return }
 
-        newPosition = max(0, min(1, newPosition))
-        currentPosition = newPosition
-        positionOnEdge(edge: edge, position: newPosition)
+        let edge = SettingsStore.shared.preferredBubbleEdge
+        let size = isExpanded ? currentExpandedSize : BubbleWindow.collapsedSize
+        let origin = CGPoint(x: cursor.x - dragGrabOffset.x, y: cursor.y - dragGrabOffset.y)
+        let position = BubblePlacement.position(edge: edge, origin: origin, size: size, visibleFrame: screen.visibleFrame)
+        positionOnEdge(edge: edge, position: position)
     }
 
     private func finishDrag() {
         isDragging = false
-        SettingsStore.shared.updateBubblePosition(id: site.id, position: currentPosition)
+        SettingsStore.shared.updateBubblePlacement(id: site.id, position: currentPosition, screen: site.bubbleScreen)
     }
 
     func expandFromHotCorner() {
@@ -501,6 +493,11 @@ class BubbleWindow: NSPanel {
                 icon.size = NSSize(width: 32, height: 32)
                 self.faviconImage = icon
             }
+            webViewController?.onPageZoomChanged = { [weak self] zoom in
+                guard let self else { return }
+                self.site.pageZoom = PageZoom.stored(zoom)
+                SettingsStore.shared.updateSitePageZoom(id: self.site.id, zoom: zoom)
+            }
         }
         webViewController?.loadSite(site)
 
@@ -513,7 +510,7 @@ class BubbleWindow: NSPanel {
             context.duration = BubbleWindow.animationDuration
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
 
-            let expandedFrame = calculateExpandedFrame(edge: edge, position: currentPosition)
+            let expandedFrame = edgeFrame(size: currentExpandedSize, edge: edge, position: currentPosition)
             self.animator().setFrame(expandedFrame, display: true)
         } completionHandler: { [weak self] in
             guard let self = self else { return }
@@ -647,7 +644,7 @@ class BubbleWindow: NSPanel {
             context.duration = BubbleWindow.animationDuration
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
 
-            let collapsedFrame = calculateCollapsedFrame(edge: edge, position: currentPosition)
+            let collapsedFrame = edgeFrame(size: BubbleWindow.collapsedSize, edge: edge, position: currentPosition)
             self.animator().setFrame(collapsedFrame, display: true)
         } completionHandler: { [weak self] in
             guard let self = self else { return }
@@ -673,9 +670,7 @@ class BubbleWindow: NSPanel {
     func positionOnEdge(edge: BubbleEdge, position: CGFloat) {
         currentPosition = position
         bubbleContentView.faviconPlacement = site.hotCorner.map { .corner($0) } ?? .edge(edge)
-        let newFrame = isExpanded
-            ? calculateExpandedFrame(edge: edge, position: position)
-            : calculateCollapsedFrame(edge: edge, position: position)
+        let newFrame = edgeFrame(size: isExpanded ? currentExpandedSize : BubbleWindow.collapsedSize, edge: edge, position: position)
         setFrame(newFrame, display: true)
         if !isExpanded {
             // Keep content in sync when the bubble size setting changes
@@ -683,61 +678,15 @@ class BubbleWindow: NSPanel {
         }
     }
 
-    private func cornerFrame(size: NSSize, corner: HotCorner, visibleFrame: NSRect) -> NSRect {
-        let x = corner == .bottomLeft ? visibleFrame.minX : visibleFrame.maxX - size.width
-        return NSIntegralRect(NSRect(x: x, y: visibleFrame.minY, width: size.width, height: size.height))
-    }
-
-    private func calculateCollapsedFrame(edge: BubbleEdge, position: CGFloat) -> NSRect {
-        guard let screen = NSScreen.main else {
-            return NSRect(origin: .zero, size: BubbleWindow.collapsedSize)
+    /// The window's frame on its own screen: in its hot corner, or at `position` along `edge`.
+    private func edgeFrame(size: NSSize, edge: BubbleEdge, position: CGFloat) -> NSRect {
+        guard let visibleFrame = homeScreen?.visibleFrame else {
+            return NSRect(origin: .zero, size: size)
         }
-
         if let corner = site.hotCorner {
-            return cornerFrame(size: BubbleWindow.collapsedSize, corner: corner, visibleFrame: screen.visibleFrame)
+            return BubblePlacement.cornerFrame(size: size, corner: corner, visibleFrame: visibleFrame)
         }
-
-        let visibleFrame = screen.visibleFrame
-        let size = BubbleWindow.collapsedSize
-        var origin = NSPoint.zero
-
-        switch edge {
-        case .right:
-            origin.x = visibleFrame.maxX - size.width
-            origin.y = visibleFrame.origin.y + (visibleFrame.height - size.height) * position
-        case .bottom:
-            origin.x = visibleFrame.origin.x + (visibleFrame.width - size.width) * position
-            origin.y = visibleFrame.origin.y
-        }
-
-        return NSIntegralRect(NSRect(origin: origin, size: size))
-    }
-
-    private func calculateExpandedFrame(edge: BubbleEdge, position: CGFloat) -> NSRect {
-        guard let screen = NSScreen.main else {
-            return NSRect(origin: .zero, size: currentExpandedSize)
-        }
-
-        if let corner = site.hotCorner {
-            return cornerFrame(size: currentExpandedSize, corner: corner, visibleFrame: screen.visibleFrame)
-        }
-
-        let visibleFrame = screen.visibleFrame
-        let size = currentExpandedSize
-        var origin = NSPoint.zero
-
-        switch edge {
-        case .right:
-            origin.x = visibleFrame.maxX - size.width
-            origin.y = visibleFrame.origin.y + (visibleFrame.height - size.height) * position
-            origin.y = max(visibleFrame.origin.y, min(origin.y, visibleFrame.maxY - size.height))
-        case .bottom:
-            origin.y = visibleFrame.origin.y
-            origin.x = visibleFrame.origin.x + (visibleFrame.width - size.width) * position
-            origin.x = max(visibleFrame.origin.x, min(origin.x, visibleFrame.maxX - size.width))
-        }
-
-        return NSIntegralRect(NSRect(origin: origin, size: size))
+        return BubblePlacement.frame(edge: edge, position: position, size: size, visibleFrame: visibleFrame)
     }
 
     func prepareForRemoval() {

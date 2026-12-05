@@ -16,25 +16,29 @@ Download the latest release from [Releases](https://github.com/nickustinov/itsyp
 
 ## What it does
 
-Itsypin lives in your menu bar and lets you open frequently used websites in floating popover windows or as floating bubbles on the screen edge. No need to switch to a browser — just click the menu bar icon, hover over a bubble, or use a keyboard shortcut.
+Itsypin lives in your menu bar and lets you open frequently used websites in floating popover windows or as floating bubbles on the screen edge. No need to switch to a browser – just click the menu bar icon, hover over a bubble, or use a keyboard shortcut.
 
 Features:
-- **Menu bar integration** — Access sites from the status bar dropdown
-- **Floating bubbles** — Pin sites as always-visible bubbles on screen edge (right or bottom)
-- **Hover to expand** — Bubbles expand to full window on hover, collapse when you move away
-- **Option-drag** — Reposition expanded floating windows by holding Option and dragging
-- **Favicon or preview** — Bubbles show site favicon or page preview (configurable)
-- **Global hotkeys** — Open sites with keyboard shortcuts (no Accessibility permission required)
-- **Triple-tap shortcuts** — Press a modifier key three times rapidly (e.g., ⌥⌥⌥)
-- **Resizable windows** — Drag any corner to resize
-- **Favicon in menu bar** — Shows site favicon while popover is open
-- **Mobile view** — Render sites with a mobile user agent, switchable from the bubble title bar
-- **Pages stay loaded** — Sites keep their state between opens; optional auto-unload for collapsed bubbles
-- **Hot corners** — Hide a bubble entirely and reveal it by moving the cursor into a screen corner
-- **Custom icons** — Replace the fetched favicon with your own image per site
-- **File uploads and dialogs** — Native file picker, alert/confirm/prompt support
-- **Open in browser** — Right-click any link or page to open it in your default browser
-- **Launch at login** — Start automatically when you log in
+- **Menu bar integration** – Access sites from the status bar dropdown
+- **One-click site** – Make a click on the menu bar icon open a site directly; right-click for the menu
+- **Floating bubbles** – Pin sites as always-visible bubbles on screen edge (right or bottom)
+- **Hover to expand** – Bubbles expand to full window on hover, collapse when you move away
+- **Option-drag** – Reposition expanded floating windows by holding Option and dragging
+- **Multiple displays** – Each bubble stays on the display you drag it to
+- **Favicon or preview** – Bubbles show site favicon or page preview (configurable)
+- **Global hotkeys** – Open sites with keyboard shortcuts (no Accessibility permission required)
+- **Triple-tap shortcuts** – Press a modifier key three times rapidly (e.g., ⌥⌥⌥)
+- **Resizable windows** – Drag any corner to resize; each site remembers its size
+- **Reload and zoom** – From the right-click menu or with ⌘R, ⌘+, ⌘− and ⌘0; zoom is remembered per site
+- **Back and forward** – From the right-click menu or with ⌘[ and ⌘]
+- **Favicon in menu bar** – Shows site favicon while popover is open
+- **Mobile view** – Render sites with a mobile user agent, switchable from the bubble title bar
+- **Pages stay loaded** – Sites keep their state between opens; optional auto-unload for collapsed bubbles
+- **Hot corners** – Hide a bubble entirely and reveal it by moving the cursor into a screen corner
+- **Custom icons** – Replace the fetched favicon with your own image per site
+- **File uploads and dialogs** – Native file picker, alert/confirm/prompt support
+- **Open in browser** – Right-click any link or page to open it in your default browser
+- **Launch at login** – Start automatically when you log in
 
 ## Requirements
 
@@ -53,17 +57,17 @@ brew install --cask itsypin
 
 1. Download `Itsypin-x.x.x.dmg` from Releases
 2. Open the DMG and drag Itsypin to Applications
-3. Launch from Applications — it appears as an icon in your menu bar
+3. Launch from Applications – it appears as an icon in your menu bar
 
 ## Usage
 
-1. Click the menu bar icon to see your pinned sites
+1. Click the menu bar icon to see your pinned sites (right-click it if you've set a click to open a site)
 2. Click a site to open it in a popover window
 3. Click Settings to manage your sites
 
 ### Default sites
 
-- **Claude** — menu bar, triple-tap Command (⌘⌘⌘)
+- **Claude** – menu bar, triple-tap Command (⌘⌘⌘)
 
 ### Adding sites
 
@@ -89,6 +93,8 @@ xcodegen generate
 
 For development, open `itsypin.xcodeproj` and run the `itsypin` scheme.
 
+Tests: `xcodebuild test -scheme itsypin -destination platform=macOS`. The `itsypinTests` bundle compiles `Models.swift` and `Sources/Logic/` without a host app, so running them never starts the menu bar app.
+
 ### App Store build
 
 The `itsypin-appstore` scheme uses the `Release-AppStore` configuration with
@@ -110,12 +116,18 @@ Sources/
 ├── Models.swift            # PinnedSite and ShortcutKeys data models
 ├── SettingsStore.swift     # UserDefaults persistence
 ├── SettingsView.swift      # SwiftUI settings interface
-├── WebViewController.swift # WKWebView with resize handle
+├── WebViewController.swift # WKWebView with resize handle, context menu and zoom
 ├── FaviconLoader.swift     # Shared favicon download with fallbacks
 ├── HotkeyManager.swift     # Global hotkey registration (Carbon Events)
 ├── BubbleWindow.swift      # Floating bubble window
 ├── BubbleContentView.swift # Bubble content (favicon/preview)
-└── BubbleManager.swift     # Manages all floating bubbles
+├── BubbleManager.swift     # Manages all floating bubbles
+├── NSScreen+DisplayUUID.swift # Stable display ids for bubble screens
+└── Logic/                  # Tested without AppKit windows
+    ├── BubblePlacement.swift  # Bubble screen and position on its edge
+    ├── PageZoom.swift         # Zoom steps
+    └── StatusItemClick.swift  # What a menu bar icon click does
+Tests/                      # itsypinTests – logic tests, no host app
 ```
 
 ## License

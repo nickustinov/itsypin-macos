@@ -3,49 +3,81 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		05E60C650478DE83581C069F /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34609BC96EB261AEE164E7D /* main.swift */; };
 		07A96CE5E14A341D96752A5D /* BubbleContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1232F0107ADB5C9938E712A3 /* BubbleContentView.swift */; };
+		081947AE20A81D7E287F1F35 /* PageZoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */; };
+		15B603C3C23FF7BB5BF55D75 /* BubblePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */; };
 		1EE65C1C6FA3B7FCD03A5018 /* BubbleWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74F4C93CBC24E085F976EF03 /* BubbleWindow.swift */; };
 		2286367A15F07492F16ECFB7 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */; };
+		275DD6BC2817B3E61D623E62 /* StatusItemClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87862C1102CBD319E5B22A81 /* StatusItemClick.swift */; };
 		43CE829BE850FE0F99E9A8F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12D452880712CED61D4CDE21 /* Assets.xcassets */; };
+		4962A6215D25DA55D882EE5C /* BubblePlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */; };
 		569000E59A3766536C0E89F2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B3A9B717860F8730333F7 /* Models.swift */; };
 		653D015050203A7128B5E8A2 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A809B860699AA08271F01E65 /* WebViewController.swift */; };
 		7D74647B49E6A78D3FBEA4BF /* BubbleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D302BA8715EFEE75FA752207 /* BubbleManager.swift */; };
 		7E458EE86BB1FD766EC3E141 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0BC9C576D5EB7A11B5760B /* SettingsView.swift */; };
+		82D82B30BDDB0094D5E9D630 /* PageZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F1E3BA05473804B4DD1565 /* PageZoom.swift */; };
+		865B690D37F15BE3D6ACD9B6 /* PageZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F1E3BA05473804B4DD1565 /* PageZoom.swift */; };
 		8B1DD7EFD0ACB3CE01E440A1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847403246B7BA6BEB2CCC776 /* AppDelegate.swift */; };
 		91462F3575E2CF4FACB66C59 /* MenuBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = BAD2972656A36145CCC185E5 /* MenuBarIcon.png */; };
 		A03D32FB352105BFC2E7AA2A /* FaviconLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FFA25047D285CFC833B8C5 /* FaviconLoader.swift */; };
+		A264819AE72B52F3A21B2298 /* BubblePlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */; };
 		CCC5654EA769FE4864858B4C /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF19272D3B73BC283BA44BB /* HotkeyManager.swift */; };
+		D98B7903119C494A4A07386B /* StatusItemClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87862C1102CBD319E5B22A81 /* StatusItemClick.swift */; };
+		E23865B86008CB070BDAD45A /* PinnedSiteDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6E50830213E6C7B15AF2E2 /* PinnedSiteDecodingTests.swift */; };
+		E62A2D3E4BDFF57A8E2060F1 /* NSScreen+DisplayUUID.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97F79417757DA0B623E84E2 /* NSScreen+DisplayUUID.swift */; };
+		EF2AFFA094F6FB524879269C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B3A9B717860F8730333F7 /* Models.swift */; };
+		F3A54278B4CD6DD9B69F2B8B /* StatusItemClickTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D25DA45A2C25AD33FBA44CF /* StatusItemClickTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1232F0107ADB5C9938E712A3 /* BubbleContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleContentView.swift; sourceTree = "<group>"; };
 		12D452880712CED61D4CDE21 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		36927FAC7FA44AC7F99337D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3D25DA45A2C25AD33FBA44CF /* StatusItemClickTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemClickTests.swift; sourceTree = "<group>"; };
+		61F1E3BA05473804B4DD1565 /* PageZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageZoom.swift; sourceTree = "<group>"; };
+		6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePlacementTests.swift; sourceTree = "<group>"; };
 		6EF19272D3B73BC283BA44BB /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		74F4C93CBC24E085F976EF03 /* BubbleWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleWindow.swift; sourceTree = "<group>"; };
 		76FFA25047D285CFC833B8C5 /* FaviconLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconLoader.swift; sourceTree = "<group>"; };
+		7A6E50830213E6C7B15AF2E2 /* PinnedSiteDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinnedSiteDecodingTests.swift; sourceTree = "<group>"; };
 		7B0BC9C576D5EB7A11B5760B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		847403246B7BA6BEB2CCC776 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		84ADA4BDEDED2F2E5E5075EF /* itsypin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = itsypin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		87862C1102CBD319E5B22A81 /* StatusItemClick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemClick.swift; sourceTree = "<group>"; };
 		A809B860699AA08271F01E65 /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
+		B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePlacement.swift; sourceTree = "<group>"; };
+		B97F79417757DA0B623E84E2 /* NSScreen+DisplayUUID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSScreen+DisplayUUID.swift"; sourceTree = "<group>"; };
 		BAD2972656A36145CCC185E5 /* MenuBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuBarIcon.png; sourceTree = "<group>"; };
+		C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageZoomTests.swift; sourceTree = "<group>"; };
 		C34609BC96EB261AEE164E7D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		D302BA8715EFEE75FA752207 /* BubbleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleManager.swift; sourceTree = "<group>"; };
+		E62DA01163A6F998AD5EFF49 /* itsypinTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = itsypinTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00B3A9B717860F8730333F7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		1DA493A62EFECD57C1AAE355 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */,
+				61F1E3BA05473804B4DD1565 /* PageZoom.swift */,
+				87862C1102CBD319E5B22A81 /* StatusItemClick.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
 		35EB1B2D78116D40D984783F = {
 			isa = PBXGroup;
 			children = (
 				ECAA8573D41673B4494FFA68 /* Assets */,
 				376BFF3785CC7854495B710F /* Sources */,
+				560F7F02AC465882813D505B /* Tests */,
 				CB64BDB9ADA9D83A1B7FFF8E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,6 +85,7 @@
 		376BFF3785CC7854495B710F /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				1DA493A62EFECD57C1AAE355 /* Logic */,
 				847403246B7BA6BEB2CCC776 /* AppDelegate.swift */,
 				1232F0107ADB5C9938E712A3 /* BubbleContentView.swift */,
 				D302BA8715EFEE75FA752207 /* BubbleManager.swift */,
@@ -62,6 +95,7 @@
 				36927FAC7FA44AC7F99337D4 /* Info.plist */,
 				C34609BC96EB261AEE164E7D /* main.swift */,
 				F00B3A9B717860F8730333F7 /* Models.swift */,
+				B97F79417757DA0B623E84E2 /* NSScreen+DisplayUUID.swift */,
 				FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */,
 				7B0BC9C576D5EB7A11B5760B /* SettingsView.swift */,
 				A809B860699AA08271F01E65 /* WebViewController.swift */,
@@ -69,10 +103,22 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		560F7F02AC465882813D505B /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */,
+				C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */,
+				7A6E50830213E6C7B15AF2E2 /* PinnedSiteDecodingTests.swift */,
+				3D25DA45A2C25AD33FBA44CF /* StatusItemClickTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 		CB64BDB9ADA9D83A1B7FFF8E /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				84ADA4BDEDED2F2E5E5075EF /* itsypin.app */,
+				E62DA01163A6F998AD5EFF49 /* itsypinTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,6 +135,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B0D469A7B7DBFCB86F1929DD /* itsypinTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFFBA2504421A1C72F601D52 /* Build configuration list for PBXNativeTarget "itsypinTests" */;
+			buildPhases = (
+				E3FFB4357EB2EBA69006073D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = itsypinTests;
+			packageProductDependencies = (
+			);
+			productName = itsypinTests;
+			productReference = E62DA01163A6F998AD5EFF49 /* itsypinTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		E46E32CE24714380AE7CCEEC /* itsypin */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8CF35305456AA9E3E69BB9FA /* Build configuration list for PBXNativeTarget "itsypin" */;
@@ -116,6 +179,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					B0D469A7B7DBFCB86F1929DD = {
+						DevelopmentTeam = R892A93W42;
+						ProvisioningStyle = Automatic;
+					};
 					E46E32CE24714380AE7CCEEC = {
 						DevelopmentTeam = R892A93W42;
 						ProvisioningStyle = Automatic;
@@ -123,7 +190,6 @@
 				};
 			};
 			buildConfigurationList = E86FD9D7173F995FDD6A723D /* Build configuration list for PBXProject "itsypin" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -132,11 +198,13 @@
 			);
 			mainGroup = 35EB1B2D78116D40D984783F;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 54;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CB64BDB9ADA9D83A1B7FFF8E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				E46E32CE24714380AE7CCEEC /* itsypin */,
+				B0D469A7B7DBFCB86F1929DD /* itsypinTests */,
 			);
 		};
 /* End PBXProject section */
@@ -161,14 +229,33 @@
 				8B1DD7EFD0ACB3CE01E440A1 /* AppDelegate.swift in Sources */,
 				07A96CE5E14A341D96752A5D /* BubbleContentView.swift in Sources */,
 				7D74647B49E6A78D3FBEA4BF /* BubbleManager.swift in Sources */,
+				A264819AE72B52F3A21B2298 /* BubblePlacement.swift in Sources */,
 				1EE65C1C6FA3B7FCD03A5018 /* BubbleWindow.swift in Sources */,
 				A03D32FB352105BFC2E7AA2A /* FaviconLoader.swift in Sources */,
 				CCC5654EA769FE4864858B4C /* HotkeyManager.swift in Sources */,
 				569000E59A3766536C0E89F2 /* Models.swift in Sources */,
+				E62A2D3E4BDFF57A8E2060F1 /* NSScreen+DisplayUUID.swift in Sources */,
+				865B690D37F15BE3D6ACD9B6 /* PageZoom.swift in Sources */,
 				2286367A15F07492F16ECFB7 /* SettingsStore.swift in Sources */,
 				7E458EE86BB1FD766EC3E141 /* SettingsView.swift in Sources */,
+				275DD6BC2817B3E61D623E62 /* StatusItemClick.swift in Sources */,
 				653D015050203A7128B5E8A2 /* WebViewController.swift in Sources */,
 				05E60C650478DE83581C069F /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3FFB4357EB2EBA69006073D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4962A6215D25DA55D882EE5C /* BubblePlacement.swift in Sources */,
+				15B603C3C23FF7BB5BF55D75 /* BubblePlacementTests.swift in Sources */,
+				EF2AFFA094F6FB524879269C /* Models.swift in Sources */,
+				82D82B30BDDB0094D5E9D630 /* PageZoom.swift in Sources */,
+				081947AE20A81D7E287F1F35 /* PageZoomTests.swift in Sources */,
+				E23865B86008CB070BDAD45A /* PinnedSiteDecodingTests.swift in Sources */,
+				D98B7903119C494A4A07386B /* StatusItemClick.swift in Sources */,
+				F3A54278B4CD6DD9B69F2B8B /* StatusItemClickTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -240,6 +327,22 @@
 				SWIFT_VERSION = 5.9;
 			};
 			name = "Debug-AppStore";
+		};
+		0ECC6924F66FA55DE33C7E6B /* Release-AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app.tests;
+				SDKROOT = macosx;
+			};
+			name = "Release-AppStore";
 		};
 		10CEF0BF90129505702DA283 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -366,13 +469,45 @@
 			};
 			name = "Release-AppStore";
 		};
+		512B25488591859B874A00D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5916CE3D8B3B52E84AE5672F /* Debug-AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app.tests;
+				SDKROOT = macosx;
+			};
+			name = "Debug-AppStore";
+		};
 		8200870A762755D4865C0FF6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20001;
+				CURRENT_PROJECT_VERSION = 21001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -380,7 +515,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -393,7 +528,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20001;
+				CURRENT_PROJECT_VERSION = 21001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -401,13 +536,29 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
 			};
 			name = "Debug-AppStore";
+		};
+		8E3B16452E318B8CACEF8B91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
 		};
 		A016E86256E99BA6F42AF680 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -474,7 +625,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20001;
+				CURRENT_PROJECT_VERSION = 21001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -482,7 +633,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -495,7 +646,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 20001;
+				CURRENT_PROJECT_VERSION = 21001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -503,7 +654,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -521,6 +672,17 @@
 				82D424A335C51B4A45BF5471 /* Debug-AppStore */,
 				8200870A762755D4865C0FF6 /* Release */,
 				BCFD4C8E516FAF93B1B1F104 /* Release-AppStore */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DFFBA2504421A1C72F601D52 /* Build configuration list for PBXNativeTarget "itsypinTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E3B16452E318B8CACEF8B91 /* Debug */,
+				5916CE3D8B3B52E84AE5672F /* Debug-AppStore */,
+				512B25488591859B874A00D9 /* Release */,
+				0ECC6924F66FA55DE33C7E6B /* Release-AppStore */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

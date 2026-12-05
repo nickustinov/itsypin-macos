@@ -16,6 +16,10 @@ struct PinnedSite: Identifiable, Codable, Equatable {
     var bubblePosition: CGFloat?
     var customIcon: Data?
     var hotCorner: HotCorner?
+    /// Page zoom, nil for actual size (`PageZoom`).
+    var pageZoom: Double?
+    /// The display a bubble lives on (`NSScreen.displayUUID`), nil for the primary display.
+    var bubbleScreen: String?
 
     init(id: UUID = UUID(), name: String, url: String, shortcut: String = "", shortcutKeys: ShortcutKeys? = nil, useMobileUserAgent: Bool = false, windowWidth: Double? = nil, windowHeight: Double? = nil, displayMode: DisplayMode = .menuBar, bubblePosition: CGFloat? = nil, customIcon: Data? = nil, hotCorner: HotCorner? = nil) {
         self.id = id
@@ -46,6 +50,8 @@ struct PinnedSite: Identifiable, Codable, Equatable {
         bubblePosition = try container.decodeIfPresent(CGFloat.self, forKey: .bubblePosition)
         customIcon = try container.decodeIfPresent(Data.self, forKey: .customIcon)
         hotCorner = try container.decodeIfPresent(HotCorner.self, forKey: .hotCorner)
+        pageZoom = try container.decodeIfPresent(Double.self, forKey: .pageZoom)
+        bubbleScreen = try container.decodeIfPresent(String.self, forKey: .bubbleScreen)
     }
 
     var userAgent: String {

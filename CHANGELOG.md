@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 – 2026-12-05
+
+### New
+
+- Reload and zoom: Reload, Zoom In, Zoom Out and Actual Size in the right-click menu, with ⌘R, ⌘+, ⌘− and ⌘0, plus ⌘[ and ⌘] for back and forward. Zoom is remembered per site (#9, thanks @zhiyozhao)
+- Bubbles stay on their own screen instead of following the active one: drag a bubble to another display and it stays, opens and reveals its hot corner there. If that display is disconnected, the bubble moves to the main display and goes back when it's reconnected (#10, thanks @zhiyozhao)
+- One-click site: set "Clicking the menu bar icon" in Settings to open a site straight away, and right-click the icon for the menu (#12, thanks @vdswouter)
+
+### Fixed
+
+- Menu bar popups open at the size you last gave them again. Since 2.0.0 they reopened at the old size until Itsypin was restarted, unless opened with a triple-tap shortcut (#11, thanks @SebastianAigner)
+- Input method candidates (Chinese, Japanese and others) show above the menu bar popup instead of behind it (#13, thanks @Yiipu)
+
+### Changed
+
+- Version 2.1.0, build 21001
+- Logic tests (`itsypinTests`) for zoom steps, bubble screens and placement, menu bar clicks and loading saved sites
+
 ## 2.0.0 – 2026-07-02
 
 Pinster is now **Itsypin** – new name, new bundle id (`com.itsypin.app`), same app. Settings from previous Pinster installs migrate automatically.

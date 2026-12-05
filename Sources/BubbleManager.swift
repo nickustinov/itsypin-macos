@@ -22,6 +22,19 @@ class BubbleManager {
             name: .bubbleSettingsChanged,
             object: nil
         )
+
+        // A display plugged in or out: bubbles on a missing display go to the primary one,
+        // and back to their own when it returns
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(screensChanged),
+            name: NSApplication.didChangeScreenParametersNotification,
+            object: nil
+        )
+    }
+
+    @objc private func screensChanged() {
+        repositionAllBubbles()
     }
 
     @objc private func pinnedSitesChanged() {
@@ -119,20 +132,13 @@ class BubbleManager {
     }
 
     private func checkHotCorners() {
-        // ponytail: main screen only; per-screen corners if anyone asks
-        guard let screen = NSScreen.main else { return }
-
         let location = NSEvent.mouseLocation
-        let zoneSize: CGFloat = 8
 
         for window in bubbleWindows.values {
-            guard let corner = window.site.hotCorner, !window.isExpanded else { continue }
+            guard let corner = window.site.hotCorner, !window.isExpanded,
+                  let screen = window.homeScreen else { continue }
 
-            let frame = screen.frame
-            let x = corner == .bottomLeft ? frame.minX : frame.maxX - zoneSize
-            let zone = NSRect(x: x, y: frame.minY, width: zoneSize, height: zoneSize)
-
-            if zone.contains(location) {
+            if BubblePlacement.hotCornerZone(corner, screenFrame: screen.frame).contains(location) {
                 window.expandFromHotCorner()
             }
         }
@@ -142,7 +148,7 @@ class BubbleManager {
         let edge = SettingsStore.shared.preferredBubbleEdge
 
         for (id, window) in bubbleWindows {
-            if let site = SettingsStore.shared.pinnedSites.first(where: { $0.id == id }) {
+            if let site = SettingsStore.shared.site(id: id) {
                 let position = site.bubblePosition ?? 0.5
                 window.positionOnEdge(edge: edge, position: position)
             }

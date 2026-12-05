@@ -115,11 +115,14 @@ class ResizeHandleView: NSView {
     }
 }
 
-// MARK: - Web View with Context Menu Extras
+// MARK: - Site Web View
 
-class ContextMenuWebView: WKWebView {
+/// A pinned site's web view: context menu extras, and page zoom that the owner saves per site.
+/// Its actions also answer the View menu's shortcuts (`AppDelegate.setupMainMenu`).
+class SiteWebView: WKWebView {
     /// Link under the cursor at the time of the last right-click, tracked via JS.
     var contextMenuLinkURL: URL?
+    var onPageZoomChanged: ((Double) -> Void)?
 
     override func willOpenMenu(_ menu: NSMenu, with event: NSEvent) {
         super.willOpenMenu(menu, with: event)
@@ -133,20 +136,37 @@ class ContextMenuWebView: WKWebView {
             menu.addItem(item)
         }
 
-        if canGoBack {
-            let item = NSMenuItem(title: "Back", action: #selector(goBackFromMenu), keyEquivalent: "")
-            item.target = self
-            menu.addItem(item)
+        if canGoBack, !hasWebKitItem("GoBack", in: menu) {
+            addItem(to: menu, title: "Back", action: #selector(goBack(_:)), keyEquivalent: "[")
         }
-        if canGoForward {
-            let item = NSMenuItem(title: "Forward", action: #selector(goForwardFromMenu), keyEquivalent: "")
-            item.target = self
-            menu.addItem(item)
+        if canGoForward, !hasWebKitItem("GoForward", in: menu) {
+            addItem(to: menu, title: "Forward", action: #selector(goForward(_:)), keyEquivalent: "]")
+        }
+        if !hasWebKitItem("Reload", in: menu) {
+            addItem(to: menu, title: "Reload", action: #selector(reload(_:)), keyEquivalent: "r")
         }
 
         let pageItem = NSMenuItem(title: "Open Page in Browser", action: #selector(openPageInBrowser), keyEquivalent: "")
         pageItem.target = self
         menu.addItem(pageItem)
+
+        menu.addItem(.separator())
+        addItem(to: menu, title: "Zoom In", action: #selector(zoomInPage(_:)), keyEquivalent: "+")
+        addItem(to: menu, title: "Zoom Out", action: #selector(zoomOutPage(_:)), keyEquivalent: "-")
+        addItem(to: menu, title: "Actual Size", action: #selector(resetPageZoom(_:)), keyEquivalent: "0")
+    }
+
+    /// Whether WebKit put its own item in the menu already. Its identifiers ("WKMenuItemIdentifier…")
+    /// aren't public API but haven't changed across macOS releases; if they ever do, the menu
+    /// shows a duplicate rather than a missing item.
+    private func hasWebKitItem(_ name: String, in menu: NSMenu) -> Bool {
+        menu.items.contains { $0.identifier?.rawValue == "WKMenuItemIdentifier\(name)" }
+    }
+
+    private func addItem(to menu: NSMenu, title: String, action: Selector, keyEquivalent: String) {
+        let item = NSMenuItem(title: title, action: action, keyEquivalent: keyEquivalent)
+        item.target = self
+        menu.addItem(item)
     }
 
     @objc private func openLinkInBrowser(_ sender: NSMenuItem) {
@@ -155,13 +175,29 @@ class ContextMenuWebView: WKWebView {
         }
     }
 
-    @objc private func goBackFromMenu() { goBack() }
-    @objc private func goForwardFromMenu() { goForward() }
-
     @objc private func openPageInBrowser() {
         if let url {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    // MARK: Zoom
+
+    @objc func zoomInPage(_ sender: Any?) {
+        setPageZoom(PageZoom.zoomedIn(from: pageZoom))
+    }
+
+    @objc func zoomOutPage(_ sender: Any?) {
+        setPageZoom(PageZoom.zoomedOut(from: pageZoom))
+    }
+
+    @objc func resetPageZoom(_ sender: Any?) {
+        setPageZoom(1.0)
+    }
+
+    private func setPageZoom(_ zoom: Double) {
+        pageZoom = zoom
+        onPageZoomChanged?(zoom)
     }
 }
 
@@ -181,7 +217,7 @@ private class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
 // MARK: - WebView Controller
 
 class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler {
-    private var webView: ContextMenuWebView!
+    private var webView: SiteWebView!
     private var loadingOverlay: NSView!
     private var spinner: NSProgressIndicator!
     private var containerView: NSView!
@@ -194,6 +230,7 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
     var onResize: ((NSSize) -> Void)?
     var onFaviconLoaded: ((NSImage?) -> Void)?
     var onThemeColorDetected: ((NSColor) -> Void)?
+    var onPageZoomChanged: ((Double) -> Void)?
 
     private static let dragScrollJS = """
     (function() {
@@ -267,11 +304,14 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
         config.userContentController.addUserScript(contextMenuScript)
         config.userContentController.add(WeakScriptMessageHandler(self), name: "contextMenuLink")
 
-        webView = ContextMenuWebView(frame: containerView.bounds, configuration: config)
+        webView = SiteWebView(frame: containerView.bounds, configuration: config)
         webView.autoresizingMask = [.width, .height]
         webView.uiDelegate = self
         webView.navigationDelegate = self
         webView.allowsMagnification = true
+        webView.onPageZoomChanged = { [weak self] zoom in
+            self?.onPageZoomChanged?(zoom)
+        }
         containerView.addSubview(webView)
 
         loadingOverlay = NSView(frame: containerView.bounds)
@@ -324,6 +364,7 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
         _ = self.view
 
         webView.customUserAgent = site.userAgent
+        webView.pageZoom = site.pageZoom ?? 1
 
         // Only reload when the configured URL or user agent actually changed —
         // comparing hosts alone broke switching between sites on the same host

@@ -12,6 +12,17 @@ struct SettingsView: View {
             Form {
                 Section {
                     Toggle("Open at login", isOn: $store.launchAtLogin)
+                    Picker("Clicking the menu bar icon", selection: $store.menuBarClickSiteID) {
+                        Text("Shows the menu").tag(UUID?.none)
+                        ForEach(store.pinnedSites.filter { $0.displayMode == .menuBar }) { site in
+                            Text("Opens \(site.name)").tag(UUID?.some(site.id))
+                        }
+                    }
+                    if store.menuBarClickSiteID != nil {
+                        Text("Right-click the icon for the menu.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Section("Floating bubbles") {
@@ -237,20 +248,17 @@ struct AddEditSiteView: View {
     }
 
     private func saveSite() {
-        let newSite = PinnedSite(
-            id: site?.id ?? UUID(),
-            name: name,
-            url: url.hasPrefix("http") ? url : "https://\(url)",
-            shortcut: shortcut,
-            shortcutKeys: shortcutKeys,
-            useMobileUserAgent: useMobileUserAgent,
-            windowWidth: site?.windowWidth,
-            windowHeight: site?.windowHeight,
-            displayMode: displayMode,
-            bubblePosition: site?.bubblePosition,
-            customIcon: customIcon,
-            hotCorner: displayMode == .bubble ? hotCorner : nil
-        )
+        // Start from the saved site, so what this form doesn't show – window size, page zoom,
+        // bubble position and screen – is kept
+        var newSite = site ?? PinnedSite(name: name, url: url)
+        newSite.name = name
+        newSite.url = url.hasPrefix("http") ? url : "https://\(url)"
+        newSite.shortcut = shortcut
+        newSite.shortcutKeys = shortcutKeys
+        newSite.useMobileUserAgent = useMobileUserAgent
+        newSite.displayMode = displayMode
+        newSite.customIcon = customIcon
+        newSite.hotCorner = displayMode == .bubble ? hotCorner : nil
         onSave(newSite)
     }
 }

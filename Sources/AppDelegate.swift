@@ -1,8 +1,10 @@
 import Cocoa
 import SwiftUI
+import WebKit
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem!
+    private var statusMenu: NSMenu!
     private var popover: NSPopover!
     // ponytail: one live webview per menu bar site, kept for the app's lifetime
     // so pages preserve state between opens; add an unload policy if memory bites
@@ -51,9 +53,32 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         defaultMenuBarIcon = createMenuBarIcon()
         if let button = statusItem.button {
             button.image = defaultMenuBarIcon
+            // No statusItem.menu: a click either opens the click site or shows the menu
+            button.target = self
+            button.action = #selector(statusItemClicked)
+            button.sendAction(on: [.leftMouseDown, .rightMouseDown])
         }
 
         rebuildMenu()
+    }
+
+    @objc private func statusItemClicked() {
+        let event = NSApp.currentEvent
+        let click = StatusItemClick.resolve(
+            isRightClick: event?.type == .rightMouseDown,
+            isControlHeld: event?.modifierFlags.contains(.control) == true,
+            clickSiteID: SettingsStore.shared.menuBarClickSiteID,
+            sites: SettingsStore.shared.pinnedSites
+        )
+        switch click {
+        case .openSite(let id):
+            showPopover(for: id)
+        case .showMenu:
+            // Opens the menu the way a status item's own menu does: under the icon, highlighted
+            statusItem.menu = statusMenu
+            statusItem.button?.performClick(nil)
+            statusItem.menu = nil
+        }
     }
 
     private func createMenuBarIcon() -> NSImage {
@@ -89,7 +114,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
         for site in menuBarSites {
             let item = NSMenuItem(title: site.name, action: #selector(openSite(_:)), keyEquivalent: "")
-            item.representedObject = site
+            item.representedObject = site.id
 
             if !site.shortcut.isEmpty {
                 let attributed = NSMutableAttributedString(string: "\(site.name)  \(site.shortcut)")
@@ -109,14 +134,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Itsypin", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
 
-        statusItem.menu = menu
+        statusMenu = menu
     }
 
     // MARK: - Actions
 
     @objc private func openSite(_ sender: NSMenuItem) {
-        guard let site = sender.representedObject as? PinnedSite else { return }
-        showPopover(for: site)
+        guard let id = sender.representedObject as? UUID else { return }
+        showPopover(for: id)
     }
 
     @objc private func openSettings() {
@@ -164,27 +189,45 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         editMenuItem.submenu = editMenu
         mainMenu.addItem(editMenuItem)
 
+        // View menu – never visible (the app has no menu bar of its own), but its shortcuts work
+        // in the popover and in bubbles. Back, forward and reload are WKWebView's own actions;
+        // zoom is SiteWebView's. Zoom In answers to ⌘= as well as ⌘+, as in Safari.
+        let viewMenu = NSMenu(title: "View")
+        viewMenu.addItem(NSMenuItem(title: "Back", action: #selector(WKWebView.goBack(_:)), keyEquivalent: "["))
+        viewMenu.addItem(NSMenuItem(title: "Forward", action: #selector(WKWebView.goForward(_:)), keyEquivalent: "]"))
+        viewMenu.addItem(NSMenuItem(title: "Reload", action: #selector(WKWebView.reload(_:)), keyEquivalent: "r"))
+        viewMenu.addItem(.separator())
+        viewMenu.addItem(NSMenuItem(title: "Zoom In", action: #selector(SiteWebView.zoomInPage(_:)), keyEquivalent: "+"))
+        viewMenu.addItem(NSMenuItem(title: "Zoom In", action: #selector(SiteWebView.zoomInPage(_:)), keyEquivalent: "="))
+        viewMenu.addItem(NSMenuItem(title: "Zoom Out", action: #selector(SiteWebView.zoomOutPage(_:)), keyEquivalent: "-"))
+        viewMenu.addItem(NSMenuItem(title: "Actual Size", action: #selector(SiteWebView.resetPageZoom(_:)), keyEquivalent: "0"))
+        let viewMenuItem = NSMenuItem()
+        viewMenuItem.submenu = viewMenu
+        mainMenu.addItem(viewMenuItem)
+
         NSApp.mainMenu = mainMenu
     }
 
     // MARK: - Hotkey Callbacks
 
-    func openSiteFromHotkey(_ site: PinnedSite) {
+    func openSiteFromHotkey(id: UUID) {
+        guard let site = SettingsStore.shared.site(id: id) else { return }
         if site.displayMode == .bubble {
-            BubbleManager.shared.expandBubble(for: site.id)
+            BubbleManager.shared.expandBubble(for: id)
         } else {
-            showPopover(for: site)
+            showPopover(for: id)
         }
     }
 
-    func toggleSiteFromHotkey(_ site: PinnedSite) {
+    func toggleSiteFromHotkey(id: UUID) {
+        guard let site = SettingsStore.shared.site(id: id) else { return }
         if site.displayMode == .bubble {
-            BubbleManager.shared.toggleBubble(for: site.id)
+            BubbleManager.shared.toggleBubble(for: id)
         } else {
-            if popover.isShown && currentSite?.id == site.id {
+            if popover.isShown && currentSite?.id == id {
                 popover.performClose(nil)
             } else {
-                showPopover(for: site)
+                showPopover(for: id)
             }
         }
     }
@@ -202,8 +245,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         popover.delegate = self
     }
 
-    private func showPopover(for site: PinnedSite) {
-        guard let button = statusItem.button else { return }
+    /// Reads the site's saved settings each time, so a size or zoom saved since launch applies.
+    private func showPopover(for siteID: UUID) {
+        guard let button = statusItem.button, let site = SettingsStore.shared.site(id: siteID) else { return }
 
         if popover.isShown && currentSite?.id == site.id {
             popover.performClose(nil)
@@ -240,6 +284,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             self?.popover.contentSize = newSize
             SettingsStore.shared.updateSiteSize(id: site.id, size: newSize)
         }
+        controller.onPageZoomChanged = { zoom in
+            SettingsStore.shared.updateSitePageZoom(id: site.id, zoom: zoom)
+        }
         controller.onFaviconLoaded = { [weak self] favicon in
             guard let self = self, self.currentSite?.id == site.id, self.popover.isShown,
                   self.currentSite?.customIcon == nil else { return }
@@ -265,7 +312,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func popoverDidShow(_ notification: Notification) {
-        popover.contentViewController?.view.window?.level = NSWindow.Level(rawValue: 19)
+        // A status item's popover opens above the input method's candidate window, which hides
+        // the candidates while typing Chinese or Japanese. The utility level (19) is still above
+        // normal and floating windows, and below the candidates.
+        popover.contentViewController?.view.window?.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.utilityWindow)))
     }
 
     private func startClickOutsideMonitor() {
