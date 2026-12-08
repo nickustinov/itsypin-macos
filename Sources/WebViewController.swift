@@ -216,16 +216,33 @@ private class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
 
 // MARK: - WebView Controller
 
-class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler {
+class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler, NSWindowDelegate {
+    private struct AuthPopup {
+        let window: NSWindow
+        let webView: WKWebView
+        let isTopLevel: Bool
+        var tracker: AuthPopupTracker
+    }
+
     private var webView: SiteWebView!
     private var loadingOverlay: NSView!
     private var spinner: NSProgressIndicator!
     private var containerView: NSView!
     private var resizeHandle: ResizeHandleView!
-    private var authWindow: NSWindow?
-    private var authWebView: WKWebView?
+    private var authPopups: [AuthPopup] = []
     private var currentLoadedKey: String?
     private var currentSiteHost: String?
+
+    var hasOpenAuthPopup: Bool { !authPopups.isEmpty }
+
+    deinit {
+        for popup in authPopups {
+            popup.webView.uiDelegate = nil
+            popup.webView.navigationDelegate = nil
+            popup.window.delegate = nil
+            popup.window.close()
+        }
+    }
 
     var onResize: ((NSSize) -> Void)?
     var onFaviconLoaded: ((NSImage?) -> Void)?
@@ -396,10 +413,10 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
 
-        let authWebView = WKWebView(frame: NSRect(x: 0, y: 0, width: 500, height: 700), configuration: configuration)
-        authWebView.customUserAgent = self.webView.customUserAgent
-        authWebView.uiDelegate = self
-        authWebView.navigationDelegate = self
+        let popupWebView = WKWebView(frame: NSRect(x: 0, y: 0, width: 500, height: 700), configuration: configuration)
+        popupWebView.customUserAgent = self.webView.customUserAgent
+        popupWebView.uiDelegate = self
+        popupWebView.navigationDelegate = self
 
         // A regular activating window, not a non-activating panel: password
         // managers only offer autofill in the active app's focused fields
@@ -409,14 +426,16 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
             backing: .buffered,
             defer: false
         )
-        panel.contentView = authWebView
+        panel.contentView = popupWebView
         panel.title = navigationAction.request.url?.host ?? "Sign in"
         panel.center()
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
+        panel.delegate = self
 
-        // Close popover before showing auth window
-        if let appDelegate = NSApp.delegate as? AppDelegate {
+        let isTopLevel = (webView == self.webView)
+        if isTopLevel, let appDelegate = NSApp.delegate as? AppDelegate {
+            // Close popover before showing auth window
             appDelegate.closePopover()
         }
 
@@ -425,20 +444,30 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
         NSApp.activate(ignoringOtherApps: true)
 
         // Reset to normal level after a moment
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            panel.level = .normal
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak panel] in
+            panel?.level = .normal
         }
 
-        self.authWindow = panel
-        self.authWebView = authWebView
+        let siteHost = isTopLevel ? (self.webView.url?.host ?? currentSiteHost) : nil
+        let tracker = AuthPopupTracker(siteHost: siteHost, initialURL: navigationAction.request.url)
+        authPopups.append(AuthPopup(window: panel, webView: popupWebView, isTopLevel: isTopLevel, tracker: tracker))
 
-        return authWebView
+        return popupWebView
     }
 
     func webViewDidClose(_ webView: WKWebView) {
-        if webView == authWebView {
-            closeAuthWindow()
+        closeAuthPopup(for: webView)
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow,
+              let index = authPopups.firstIndex(where: { $0.window == window }) else {
+            return
         }
+        let popup = authPopups.remove(at: index)
+        popup.webView.uiDelegate = nil
+        popup.webView.navigationDelegate = nil
+        popup.window.delegate = nil
     }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
@@ -494,10 +523,30 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
         webView.contextMenuLinkURL = URL(string: href)
     }
 
-    private func closeAuthWindow() {
-        authWindow?.close()
-        authWindow = nil
-        authWebView = nil
+    private func closeAuthPopup(for webView: WKWebView) {
+        guard let index = authPopups.firstIndex(where: { $0.webView == webView }) else {
+            return
+        }
+        let popup = authPopups.remove(at: index)
+        popup.webView.uiDelegate = nil
+        popup.webView.navigationDelegate = nil
+        popup.window.delegate = nil
+        popup.window.close()
+    }
+
+    private func recordAuthPopupNavigation(for webView: WKWebView, url: URL?) {
+        guard let index = authPopups.firstIndex(where: { $0.webView == webView }) else {
+            return
+        }
+        authPopups[index].tracker.recordNavigation(to: url)
+    }
+
+    private func updateAuthPopupTitle(for webView: WKWebView) {
+        guard let index = authPopups.firstIndex(where: { $0.webView == webView }),
+              let host = webView.url?.host, !host.isEmpty else {
+            return
+        }
+        authPopups[index].window.title = host
     }
 
     // MARK: - WKNavigationDelegate
@@ -505,7 +554,17 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         if webView == self.webView {
             showLoading()
+            return
         }
+        recordAuthPopupNavigation(for: webView, url: webView.url)
+    }
+
+    func webView(_ webView: WKWebView, didReceiveServerRedirectForProvisionalNavigation navigation: WKNavigation!) {
+        recordAuthPopupNavigation(for: webView, url: webView.url)
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        updateAuthPopupTitle(for: webView)
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -515,15 +574,17 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
             if onThemeColorDetected != nil {
                 detectThemeColor()
             }
+            return
         }
 
+        updateAuthPopupTitle(for: webView)
+
         // Sign-in popups usually end their flow back on the pinned site's domain;
-        // close the auth window and reload the main page at that point
-        if webView == authWebView,
-           let popupHost = webView.url?.host,
-           let siteHost = currentSiteHost,
-           popupHost == siteHost || popupHost.hasSuffix(".\(siteHost)") {
-            closeAuthWindow()
+        // only auto-close after the popup actually left for an external host
+        if let index = authPopups.firstIndex(where: { $0.webView == webView }),
+           authPopups[index].isTopLevel,
+           authPopups[index].tracker.shouldAutoCloseOnFinish(at: webView.url) {
+            closeAuthPopup(for: webView)
             self.webView.reload()
         }
     }
@@ -573,6 +634,9 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, W
             }
             decisionHandler(.cancel)
             return
+        }
+        if navigationAction.targetFrame?.isMainFrame == true {
+            recordAuthPopupNavigation(for: webView, url: navigationAction.request.url)
         }
         decisionHandler(.allow)
     }

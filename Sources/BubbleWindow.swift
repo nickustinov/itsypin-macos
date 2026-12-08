@@ -662,7 +662,7 @@ class BubbleWindow: NSPanel {
         let minutes = SettingsStore.shared.bubbleUnloadMinutes
         guard minutes > 0 else { return }
         unloadTimer = Timer.scheduledTimer(withTimeInterval: TimeInterval(minutes) * 60, repeats: false) { [weak self] _ in
-            guard let self, !self.isExpanded else { return }
+            guard let self, !self.isExpanded, self.webViewController?.hasOpenAuthPopup != true else { return }
             self.webViewController = nil
         }
     }

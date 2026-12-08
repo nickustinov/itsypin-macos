@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04DC3E5908AC9BAA162D809E /* AuthPopupTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A17FFA897FB38994D631B92 /* AuthPopupTracker.swift */; };
 		05E60C650478DE83581C069F /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34609BC96EB261AEE164E7D /* main.swift */; };
 		07A96CE5E14A341D96752A5D /* BubbleContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1232F0107ADB5C9938E712A3 /* BubbleContentView.swift */; };
 		081947AE20A81D7E287F1F35 /* PageZoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */; };
@@ -16,6 +17,7 @@
 		275DD6BC2817B3E61D623E62 /* StatusItemClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87862C1102CBD319E5B22A81 /* StatusItemClick.swift */; };
 		43CE829BE850FE0F99E9A8F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12D452880712CED61D4CDE21 /* Assets.xcassets */; };
 		4962A6215D25DA55D882EE5C /* BubblePlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */; };
+		5423F3F4B680AF9B42EFE23B /* AuthPopupTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E561B51F614266571840B942 /* AuthPopupTrackerTests.swift */; };
 		569000E59A3766536C0E89F2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B3A9B717860F8730333F7 /* Models.swift */; };
 		653D015050203A7128B5E8A2 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A809B860699AA08271F01E65 /* WebViewController.swift */; };
 		7D74647B49E6A78D3FBEA4BF /* BubbleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D302BA8715EFEE75FA752207 /* BubbleManager.swift */; };
@@ -26,6 +28,7 @@
 		91462F3575E2CF4FACB66C59 /* MenuBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = BAD2972656A36145CCC185E5 /* MenuBarIcon.png */; };
 		A03D32FB352105BFC2E7AA2A /* FaviconLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FFA25047D285CFC833B8C5 /* FaviconLoader.swift */; };
 		A264819AE72B52F3A21B2298 /* BubblePlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */; };
+		C742535855E2C059DAE56A4D /* AuthPopupTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A17FFA897FB38994D631B92 /* AuthPopupTracker.swift */; };
 		CCC5654EA769FE4864858B4C /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF19272D3B73BC283BA44BB /* HotkeyManager.swift */; };
 		D98B7903119C494A4A07386B /* StatusItemClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87862C1102CBD319E5B22A81 /* StatusItemClick.swift */; };
 		E23865B86008CB070BDAD45A /* PinnedSiteDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6E50830213E6C7B15AF2E2 /* PinnedSiteDecodingTests.swift */; };
@@ -39,6 +42,7 @@
 		12D452880712CED61D4CDE21 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		36927FAC7FA44AC7F99337D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3D25DA45A2C25AD33FBA44CF /* StatusItemClickTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemClickTests.swift; sourceTree = "<group>"; };
+		4A17FFA897FB38994D631B92 /* AuthPopupTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthPopupTracker.swift; sourceTree = "<group>"; };
 		61F1E3BA05473804B4DD1565 /* PageZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageZoom.swift; sourceTree = "<group>"; };
 		6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePlacementTests.swift; sourceTree = "<group>"; };
 		6EF19272D3B73BC283BA44BB /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
@@ -56,6 +60,7 @@
 		C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageZoomTests.swift; sourceTree = "<group>"; };
 		C34609BC96EB261AEE164E7D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		D302BA8715EFEE75FA752207 /* BubbleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleManager.swift; sourceTree = "<group>"; };
+		E561B51F614266571840B942 /* AuthPopupTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthPopupTrackerTests.swift; sourceTree = "<group>"; };
 		E62DA01163A6F998AD5EFF49 /* itsypinTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = itsypinTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00B3A9B717860F8730333F7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
@@ -65,6 +70,7 @@
 		1DA493A62EFECD57C1AAE355 /* Logic */ = {
 			isa = PBXGroup;
 			children = (
+				4A17FFA897FB38994D631B92 /* AuthPopupTracker.swift */,
 				B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */,
 				61F1E3BA05473804B4DD1565 /* PageZoom.swift */,
 				87862C1102CBD319E5B22A81 /* StatusItemClick.swift */,
@@ -106,6 +112,7 @@
 		560F7F02AC465882813D505B /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				E561B51F614266571840B942 /* AuthPopupTrackerTests.swift */,
 				6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */,
 				C2132AA48AB5E4DECE4D519C /* PageZoomTests.swift */,
 				7A6E50830213E6C7B15AF2E2 /* PinnedSiteDecodingTests.swift */,
@@ -227,6 +234,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8B1DD7EFD0ACB3CE01E440A1 /* AppDelegate.swift in Sources */,
+				04DC3E5908AC9BAA162D809E /* AuthPopupTracker.swift in Sources */,
 				07A96CE5E14A341D96752A5D /* BubbleContentView.swift in Sources */,
 				7D74647B49E6A78D3FBEA4BF /* BubbleManager.swift in Sources */,
 				A264819AE72B52F3A21B2298 /* BubblePlacement.swift in Sources */,
@@ -248,6 +256,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C742535855E2C059DAE56A4D /* AuthPopupTracker.swift in Sources */,
+				5423F3F4B680AF9B42EFE23B /* AuthPopupTrackerTests.swift in Sources */,
 				4962A6215D25DA55D882EE5C /* BubblePlacement.swift in Sources */,
 				15B603C3C23FF7BB5BF55D75 /* BubblePlacementTests.swift in Sources */,
 				EF2AFFA094F6FB524879269C /* Models.swift in Sources */,
@@ -507,7 +517,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21001;
+				CURRENT_PROJECT_VERSION = 21101;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -515,7 +525,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -528,7 +538,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21001;
+				CURRENT_PROJECT_VERSION = 21101;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -536,7 +546,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -625,7 +635,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21001;
+				CURRENT_PROJECT_VERSION = 21101;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -633,7 +643,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -646,7 +656,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21001;
+				CURRENT_PROJECT_VERSION = 21101;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -654,7 +664,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;

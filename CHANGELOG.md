@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.1 – 2026-12-08
+
+### Fixed
+
+- Sign-in popups that start on the pinned site's own domain before redirecting to an external provider (such as Overseerr's Plex login) no longer close immediately on load. Auto-closing on return to the site now only triggers after the popup has actually visited an external host (#14, thanks @x5nder)
+- Nested sign-in popups (such as Plex → Google/Apple) stay open alongside their parent popup instead of replacing it, popup window titles update on navigation, and bubbles won't auto-unload while a sign-in popup is open
+
+### Changed
+
+- Version 2.1.1, build 21101
+
 ## 2.1.0 – 2026-12-05
 
 ### New

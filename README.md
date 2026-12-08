@@ -124,6 +124,7 @@ Sources/
 ├── BubbleManager.swift     # Manages all floating bubbles
 ├── NSScreen+DisplayUUID.swift # Stable display ids for bubble screens
 └── Logic/                  # Tested without AppKit windows
+    ├── AuthPopupTracker.swift # When a sign-in popup should auto-close
     ├── BubblePlacement.swift  # Bubble screen and position on its edge
     ├── PageZoom.swift         # Zoom steps
     └── StatusItemClick.swift  # What a menu bar icon click does
