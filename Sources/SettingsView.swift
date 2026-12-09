@@ -102,6 +102,39 @@ struct SettingsView: View {
                         .buttonStyle(.borderless)
                     }
                 }
+
+                Section("More by Itsyapps") {
+                    Link(destination: URL(string: "https://apps.apple.com/app/itsyhome/id6758070650?pt=128408623&ct=itsypin-macos")!) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Itsyhome")
+                                    .foregroundStyle(.primary)
+                                Text("HomeKit and Home Assistant in your menu bar")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Link(destination: URL(string: "https://apps.apple.com/app/itsytv/id6759216148?pt=128408623&ct=itsypin-macos")!) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Itsytv")
+                                    .foregroundStyle(.primary)
+                                Text("Apple TV remote in your menu bar")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
             }
             .formStyle(.grouped)
 
