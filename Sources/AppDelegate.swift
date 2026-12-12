@@ -27,6 +27,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         // Show bubbles for bubble-mode sites
         BubbleManager.shared.showBubblesForSites()
 
+        #if !APPSTORE
+        _ = UpdateController.shared
+        #endif
+
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(sitesChanged),
@@ -131,6 +135,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
 
         menu.addItem(NSMenuItem(title: "Settings...", action: #selector(openSettings), keyEquivalent: ""))
+        #if !APPSTORE
+        menu.addItem(NSMenuItem(title: "Check for updates...", action: #selector(checkForUpdates), keyEquivalent: ""))
+        #endif
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Itsypin", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
 
@@ -143,6 +150,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         guard let id = sender.representedObject as? UUID else { return }
         showPopover(for: id)
     }
+
+    #if !APPSTORE
+    @objc private func checkForUpdates() {
+        popover.performClose(nil)
+        UpdateController.shared.checkForUpdates()
+    }
+    #endif
 
     @objc private func openSettings() {
         if settingsWindow == nil {
@@ -171,6 +185,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
         // App menu
         let appMenu = NSMenu()
+        #if !APPSTORE
+        appMenu.addItem(NSMenuItem(title: "Check for updates...", action: #selector(checkForUpdates), keyEquivalent: ""))
+        appMenu.addItem(.separator())
+        #endif
         appMenu.addItem(NSMenuItem(title: "Quit Itsypin", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         let appMenuItem = NSMenuItem()
         appMenuItem.submenu = appMenu

@@ -22,6 +22,12 @@
 	<string>public.app-category.productivity</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>SUFeedURL</key>
+	<string>https://itsypin.app/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ieO1xSwjfkpaUF3c1bsYVVsKJFuGm2WsAKceJuNQfOg=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoadsInWebContent</key>

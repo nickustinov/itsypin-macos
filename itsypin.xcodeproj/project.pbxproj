@@ -15,11 +15,13 @@
 		1EE65C1C6FA3B7FCD03A5018 /* BubbleWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74F4C93CBC24E085F976EF03 /* BubbleWindow.swift */; };
 		2286367A15F07492F16ECFB7 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */; };
 		275DD6BC2817B3E61D623E62 /* StatusItemClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87862C1102CBD319E5B22A81 /* StatusItemClick.swift */; };
+		4335BA90686F92CAA7DB6081 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 38B865FDA3AC81B1B149C42F /* Sparkle */; };
 		43CE829BE850FE0F99E9A8F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12D452880712CED61D4CDE21 /* Assets.xcassets */; };
 		4962A6215D25DA55D882EE5C /* BubblePlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE0C94FAC9F28A6CDE2C07 /* BubblePlacement.swift */; };
 		5423F3F4B680AF9B42EFE23B /* AuthPopupTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E561B51F614266571840B942 /* AuthPopupTrackerTests.swift */; };
 		569000E59A3766536C0E89F2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B3A9B717860F8730333F7 /* Models.swift */; };
 		653D015050203A7128B5E8A2 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A809B860699AA08271F01E65 /* WebViewController.swift */; };
+		770449291B569F7A5129E0C1 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59882479441B2F78FCC4C28C /* UpdateController.swift */; };
 		7D74647B49E6A78D3FBEA4BF /* BubbleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D302BA8715EFEE75FA752207 /* BubbleManager.swift */; };
 		7E458EE86BB1FD766EC3E141 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0BC9C576D5EB7A11B5760B /* SettingsView.swift */; };
 		82D82B30BDDB0094D5E9D630 /* PageZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F1E3BA05473804B4DD1565 /* PageZoom.swift */; };
@@ -43,6 +45,7 @@
 		36927FAC7FA44AC7F99337D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3D25DA45A2C25AD33FBA44CF /* StatusItemClickTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemClickTests.swift; sourceTree = "<group>"; };
 		4A17FFA897FB38994D631B92 /* AuthPopupTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthPopupTracker.swift; sourceTree = "<group>"; };
+		59882479441B2F78FCC4C28C /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
 		61F1E3BA05473804B4DD1565 /* PageZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageZoom.swift; sourceTree = "<group>"; };
 		6E849B1EE92C2A82FFFE751B /* BubblePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePlacementTests.swift; sourceTree = "<group>"; };
 		6EF19272D3B73BC283BA44BB /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
@@ -65,6 +68,17 @@
 		F00B3A9B717860F8730333F7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D770B64C1E21C0C22EDD2F8A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4335BA90686F92CAA7DB6081 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		1DA493A62EFECD57C1AAE355 /* Logic */ = {
@@ -104,6 +118,7 @@
 				B97F79417757DA0B623E84E2 /* NSScreen+DisplayUUID.swift */,
 				FD75C35DBE3FD1F5D74AB87E /* SettingsStore.swift */,
 				7B0BC9C576D5EB7A11B5760B /* SettingsView.swift */,
+				59882479441B2F78FCC4C28C /* UpdateController.swift */,
 				A809B860699AA08271F01E65 /* WebViewController.swift */,
 			);
 			path = Sources;
@@ -165,6 +180,7 @@
 			buildPhases = (
 				79D2A26F004330D1D25ABBC4 /* Sources */,
 				83F887A94D1C96497A7CDF65 /* Resources */,
+				D770B64C1E21C0C22EDD2F8A /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -172,6 +188,7 @@
 			);
 			name = itsypin;
 			packageProductDependencies = (
+				38B865FDA3AC81B1B149C42F /* Sparkle */,
 			);
 			productName = itsypin;
 			productReference = 84ADA4BDEDED2F2E5E5075EF /* itsypin.app */;
@@ -205,6 +222,9 @@
 			);
 			mainGroup = 35EB1B2D78116D40D984783F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D904E74BB65A4504CF9E3AF4 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CB64BDB9ADA9D83A1B7FFF8E /* Products */;
 			projectDirPath = "";
@@ -247,6 +267,7 @@
 				2286367A15F07492F16ECFB7 /* SettingsStore.swift in Sources */,
 				7E458EE86BB1FD766EC3E141 /* SettingsView.swift in Sources */,
 				275DD6BC2817B3E61D623E62 /* StatusItemClick.swift in Sources */,
+				770449291B569F7A5129E0C1 /* UpdateController.swift in Sources */,
 				653D015050203A7128B5E8A2 /* WebViewController.swift in Sources */,
 				05E60C650478DE83581C069F /* main.swift in Sources */,
 			);
@@ -517,7 +538,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21101;
+				CURRENT_PROJECT_VERSION = 22001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -525,7 +546,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.1;
+				MARKETING_VERSION = 2.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -538,7 +559,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21101;
+				CURRENT_PROJECT_VERSION = 22001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -546,7 +567,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.1;
+				MARKETING_VERSION = 2.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -635,7 +656,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Sources/itsypin-direct.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21101;
+				CURRENT_PROJECT_VERSION = 22001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -643,7 +664,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.1;
+				MARKETING_VERSION = 2.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -656,7 +677,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/itsypin.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 21101;
+				CURRENT_PROJECT_VERSION = 22001;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -664,7 +685,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.1.1;
+				MARKETING_VERSION = 2.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.itsypin.app;
 				PRODUCT_NAME = Itsypin;
 				SDKROOT = macosx;
@@ -709,6 +730,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D904E74BB65A4504CF9E3AF4 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		38B865FDA3AC81B1B149C42F /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D904E74BB65A4504CF9E3AF4 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E682FF83E5C181F6B9A39736 /* Project object */;
 }

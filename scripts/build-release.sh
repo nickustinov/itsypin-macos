@@ -41,6 +41,20 @@ echo "==> Checking architectures..."
 lipo -info "$ARCHIVE_APP/Contents/MacOS/$APP_NAME"
 
 echo "==> Signing with Developer ID..."
+SPARKLE_FW="$ARCHIVE_APP/Contents/Frameworks/Sparkle.framework"
+if [ -d "$SPARKLE_FW" ]; then
+    # Sign Sparkle nested helpers inside-out without app entitlements (required for notarization)
+    codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
+        "$SPARKLE_FW/Versions/B/XPCServices/Installer.xpc"
+    codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
+        "$SPARKLE_FW/Versions/B/XPCServices/Downloader.xpc"
+    codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
+        "$SPARKLE_FW/Versions/B/Autoupdate"
+    codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
+        "$SPARKLE_FW/Versions/B/Updater.app"
+    codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
+        "$SPARKLE_FW"
+fi
 codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" \
     --entitlements "$PROJECT_DIR/Sources/itsypin-direct.entitlements" \
     "$ARCHIVE_APP"
@@ -76,8 +90,10 @@ echo "    DMG: $DMG_PATH"
 echo "    SHA256: $SHA256"
 echo ""
 echo "To notarize, run:"
-echo "    xcrun notarytool submit \"$DMG_PATH\" --apple-id <APPLE_ID> --team-id R892A93W42 --password <APP_SPECIFIC_PASSWORD> --wait"
+echo "    xcrun notarytool submit \"$DMG_PATH\" --keychain-profile itsypin-notary --wait"
 echo "    xcrun stapler staple \"$DMG_PATH\""
+echo "    sign_update --account itsypin \"$DMG_PATH\""
+echo "    shasum -a 256 \"$DMG_PATH\""
 echo ""
 echo "To create a GitHub release:"
 echo "    gh release create v$VERSION \"$DMG_PATH\" --title \"v$VERSION\" --generate-notes"

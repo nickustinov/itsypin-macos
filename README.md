@@ -39,6 +39,7 @@ Features:
 - **File uploads and dialogs** – Native file picker, alert/confirm/prompt support
 - **Open in browser** – Right-click any link or page to open it in your default browser
 - **Launch at login** – Start automatically when you log in
+- **In-app updates** – Automatic update checks and one-click installs via Sparkle
 
 ## Requirements
 
@@ -122,6 +123,7 @@ Sources/
 ├── BubbleWindow.swift      # Floating bubble window
 ├── BubbleContentView.swift # Bubble content (favicon/preview)
 ├── BubbleManager.swift     # Manages all floating bubbles
+├── UpdateController.swift  # Sparkle 2 in-app updater wrapper
 ├── NSScreen+DisplayUUID.swift # Stable display ids for bubble screens
 └── Logic/                  # Tested without AppKit windows
     ├── AuthPopupTracker.swift # When a sign-in popup should auto-close

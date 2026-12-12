@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 – 2026-12-12
+
+### New
+
+- In-app updates via Sparkle: automatic update checks (toggleable in Settings) and "Check for updates..." in the menu bar and Settings (#15, thanks @KiarashS)
+
+### Changed
+
+- Version 2.2.0, build 22001
+- Added "More by Itsyapps" links to Itsyhome and Itsytv in Settings
+
 ## 2.1.1 – 2026-12-08
 
 ### Fixed

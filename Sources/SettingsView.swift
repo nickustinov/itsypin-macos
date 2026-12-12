@@ -4,6 +4,9 @@ import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @ObservedObject private var store = SettingsStore.shared
+    #if !APPSTORE
+    @ObservedObject private var updates = UpdateController.shared
+    #endif
     @State private var showingAddSite = false
     @State private var editingSite: PinnedSite?
 
@@ -23,6 +26,15 @@ struct SettingsView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    #if !APPSTORE
+                    Toggle("Automatically check for updates", isOn: $updates.automaticallyChecksForUpdates)
+                    LabeledContent("Software updates") {
+                        Button("Check for updates...") {
+                            updates.checkForUpdates()
+                        }
+                        .disabled(!updates.canCheckForUpdates)
+                    }
+                    #endif
                 }
 
                 Section("Floating bubbles") {
